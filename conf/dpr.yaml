@@ -1,0 +1,52 @@
+experiment:
+  name: dpr
+  seed: 42
+  save_dir: ../output/res/dpr
+  log_level: 20 # logging.DEBUG: 10, INFO: 20, WARNING: 30, ERROR: 40, CRITICAL: 50
+  # cache: false # not implement
+
+dataset:
+  train_name: dpr_nq
+  train_size: null
+  test_names: [dpr_nq, dpr_curated_trec2, dpr_webq, dpr_trivia_qa]
+  test_sizes: [null, null, null, null]
+
+rag:
+  name: vanilla
+  generator: qwen3-4b-instruct-2507
+  retriever: contriever
+  retr_kwargs:
+    metric: dot
+    ann_name: bruteforce
+  relv_scorer: ref_retr_name # not use for vanilla rag. ref_retr_name if in classic rag
+  relv_kwargs:
+    metric: dot
+    ann_name: bruteforce
+
+train_emb:
+  enable: true
+  topk: 5
+  metric: dot
+  preprocessor: dpr
+  loss: infonce
+  # loss_kwargs:
+  #   topk: null
+  optimizer: adamw
+
+  num_epochs: 50
+  learning_rate: 1.0e-7
+  batch_size: 8
+  lr_scheduler: null
+  num_warmup_steps: null
+  gradient_accumulation_steps: 1
+  max_grad_norm: null
+
+eval:
+  emb_n_retrs: [1, 5, 10, 20, 50, 100]
+  emb_batch_size: 32
+  rag_n_retrs: [1, 5, 10]
+  rag_batch_size: 4
+  n_examples_to_log: 5
+
+wandb:
+  mode: offline

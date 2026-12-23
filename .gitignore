@@ -1,0 +1,11 @@
+data/
+draft/ppt/
+model/
+output/
+*.pyc
+__pycache__
+.vscode/
+
+.env
+.env.local
+.env.slurm
